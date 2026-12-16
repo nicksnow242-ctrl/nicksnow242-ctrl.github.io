@@ -1,9 +1,9 @@
 // js/writings.js
 const WRITINGS_DATA = [
-  
+
   {
     id: "Acasefortheemptyingofspace",
-    title: "A case for the emptying of space",
+    title: "A Case for the Emptying of Space",
     author: "Nick Snow 01/2026",
     rating: "",
     subtitle:"Entry for inaugural issue of Anemone",
