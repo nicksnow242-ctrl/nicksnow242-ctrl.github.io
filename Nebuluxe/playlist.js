@@ -62,7 +62,7 @@ const playlist = [
   {
     src: 'Tunes/Nightmarket.mp3',
     title: 'Nightmarket',
-    artist: 'Unknown Artist',
+    artist: 'Burial',
     art: 'Tunes/AlbumArt/artwork (copy 3).jpg'
   }
 ];
