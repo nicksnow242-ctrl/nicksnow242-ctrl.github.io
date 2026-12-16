@@ -25,7 +25,7 @@ const contentData = {
       { title: "Backrooms", author: "Kane Parsons", rating: "10/10" },
       { title: "The Odyssey", author: "Christopher Nolan", rating: "5/10" }
     ]
- },
+ };
 /*  Pod: {
     2026: [
       { title: "Pill Pod", author: "Plastic Pills", rating: "" },
