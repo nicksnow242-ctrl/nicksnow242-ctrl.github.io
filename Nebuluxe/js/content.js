@@ -4,6 +4,8 @@
 const contentData = {
   Reading: {
     2026: [
+      { title: "Varieties of Religious Experience", author: "William James", rating: "6/10" },
+      { title: "Carnival and Cannibal", author: "Jean Baudrillard", rating: "10/10" },
       { title: "Technopoly", author: "Neil Postman", rating: "6/10" },
       { title: "Dune Messiah", author: "Frank Herbert", rating: "8/10" },
       { title: "Dune", author: "Frank Herbert", rating: "7/10" },
@@ -24,7 +26,7 @@ const contentData = {
       { title: "The Odyssey", author: "Christopher Nolan", rating: "5/10" }
     ]
  },
-  Pod: {
+/*  Pod: {
     2026: [
       { title: "Pill Pod", author: "Plastic Pills", rating: "" },
       { title: "Theory Underground", author: "David Mckerracher", rating: "" },
@@ -39,4 +41,4 @@ const contentData = {
       { title: "No Such Thing as “Attention Economy”", author: "David McKerracker", rating: "7/10" }
     ]
   }
-};
+};*/

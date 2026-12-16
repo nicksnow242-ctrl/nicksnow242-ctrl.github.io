@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gallery</title>
+<title>Portal</title>
 <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -795,7 +795,7 @@ html, body {
 .orb-enter-wrap {
   position: fixed;
   left: 50%;
-  top: calc(50% + 90px);
+  bottom: 60px;
   transform: translateX(-50%);
   z-index: 250;
   pointer-events: none;
@@ -841,7 +841,30 @@ html, body {
   opacity: 0.45;
   pointer-events: none;
 }
+.orb-clear-btn {
+  pointer-events: auto;
+  margin-top: 10px;
+  padding: 5px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+}
 
+.orb-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
 @media (max-width: 600px) {
   .orb-drawer-panel {
     width: 86px;
@@ -865,7 +888,7 @@ html, body {
   }
 
   .orb-enter-wrap {
-    top: calc(50% + 70px);
+    bottom: 60px;
   }
 }
 </style>
@@ -906,6 +929,11 @@ html, body {
   <button type="button" id="orbEnterBtn" class="orb-enter-btn">
     ENTER
   </button>
+  <div style="display: flex; justify-content: center;">
+    <button type="button" id="orbClearBtn" class="orb-clear-btn">
+      CLEAR
+    </button>
+  </div>
 </div>
 
 <!-- ========== MASCOT POPUP HTML ========== -->
@@ -1192,35 +1220,35 @@ var particles;
   /* ========================================== */
   var ORB_SITES = [
     {
-      label: 'Home',
+      label: 'Website1',
       url: 'index.html',
       color1: '#000000',
       color2: '#ff00ff',
-      image: 'https://theoryunderground.com/images/tu_logo.png'
+      // image: 'https://theoryunderground.com/images/tu_logo.png'
     },
     {
-      label: 'Gallery',
+      label: 'Website2',
       url: 'gallery.html',
       color1: '#ff00ff',
       color2: '#00ffff',
       image: 'Images/gallery.png'
     },
     {
-      label: 'Music',
+      label: 'Website3',
       url: 'music.html',
       color1: '#00ffff',
       color2: '#0080ff',
       image: 'Images/music.png'
     },
     {
-      label: 'Links',
+      label: 'Website4',
       url: 'links.html',
       color1: '#0080ff',
       color2: '#00ff88',
       image: 'Images/links.png'
     },
     {
-      label: 'Blog',
+      label: 'Website5',
       url: 'blog.html',
       color1: '#00ff88',
       color2: '#b026ff',
@@ -1654,7 +1682,27 @@ ctx.restore();
       }
     });
   }
+  var clearBtn = document.getElementById('orbClearBtn');
 
+  function clearPortal() {
+    lockedSite = null;
+    centerSite = null;
+    gradientTransitionStart = 0;
+    hideEnter();
+
+    if (typeof orbs !== 'undefined') {
+      orbs.forEach(function (o) {
+        o.classList.remove('selected');
+      });
+    }
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      clearPortal();
+    });
+  }
   /* ========================================== */
   /* DRAWER + DRAG/DROP */
   /* ========================================== */

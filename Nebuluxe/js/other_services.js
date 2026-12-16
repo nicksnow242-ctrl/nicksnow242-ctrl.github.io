@@ -64,7 +64,7 @@ window.other_services = [
         fullsizesrc10:'Images/other_services/Earrings/20250430111840.jpg',
         fullsizesrc11:'Images/other_services/Earrings/20250820115411.jpg',
         alt: 'A thief came in the night',
-        name: 'Ear Rings',
+        name: 'Earrings',
         pricerange: '$10, $20',
         description: 'Fabric ear rings in many shapes, styles, and colors. These are made with several bonded layers of glue and fabric, and the studs have a bead of epoxy over top. If you have any requests I can probably accomodate. Note: The studs are  screw in flatback and very comfortable, and nickle is used in all the hardware.',
         type: 'Wholesale Available'
